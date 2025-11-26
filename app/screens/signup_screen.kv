@@ -1,0 +1,92 @@
+#:import rgba kivy.utils.get_color_from_hex
+
+<SignUpScreen>:
+    name: 'signup'
+    
+    # Fondo consistente
+    canvas.before:
+        Color:
+            rgba: rgba("#B39C79")
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: "30dp"
+        spacing: "20dp"
+
+        # Cabecera
+        Label:
+            text: "Crear Cuenta"
+            font_size: "28sp"
+            bold: True
+            size_hint_y: None
+            height: "60dp"
+            color: rgba("#333333")
+
+        # Tarjeta de Formulario
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: None
+            height: "320dp" # Un poco más alto para incluir el Email
+            padding: "20dp"
+            spacing: "15dp"
+            canvas.before:
+                Color:
+                    rgba: rgba("#F7F2E8")
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15,]
+
+            # Input: Nombre de Usuario
+            TextInput:
+                id: user_input
+                hint_text: "Nombre de usuario"
+                multiline: False
+                size_hint_y: None
+                height: "45dp"
+                write_tab: False
+
+            # Input: Correo
+            TextInput:
+                id: email_input
+                hint_text: "Correo electrónico"
+                multiline: False
+                size_hint_y: None
+                height: "45dp"
+                write_tab: False
+
+            # Input: Contraseña
+            TextInput:
+                id: pass_input
+                hint_text: "Contraseña"
+                password: True
+                multiline: False
+                size_hint_y: None
+                height: "45dp"
+                write_tab: False
+
+            # Botón: REGISTRARSE
+            Button:
+                text: "Registrarse"
+                bold: True
+                background_normal: ''
+                background_color: rgba("#698b9e") # Azul
+                size_hint_y: None
+                height: "50dp"
+                on_release: root.sign_up() # <--- LLAMA A LA LÓGICA PYTHON
+
+        # Espacio flexible
+        Widget:
+
+        # Botón Volver
+        Button:
+            text: "¿Ya tienes cuenta? Iniciar Sesión"
+            size_hint_y: None
+            height: "40dp"
+            background_normal: ''
+            background_color: 0,0,0,0
+            color: rgba("#333333")
+            on_release: root.go_back()

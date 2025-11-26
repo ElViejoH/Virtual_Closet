@@ -1,0 +1,80 @@
+#:import rgba kivy.utils.get_color_from_hex
+
+<LoginFormScreen>:
+    name: 'login_form'
+    
+    # Fondo
+    canvas.before:
+        Color:
+            rgba: rgba("#B39C79")
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(30)
+        spacing: dp(20)
+
+        Label:
+            text: "Iniciar Sesión"
+            font_size: "28sp"
+            bold: True
+            size_hint_y: None
+            height: dp(60)
+            color: rgba("#333333")
+
+        # --- FORMULARIO ---
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: None
+            height: dp(200)
+            padding: dp(20)
+            spacing: dp(15)
+            canvas.before:
+                Color:
+                    rgba: rgba("#F7F2E8")
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15,]
+
+            # --- INPUT USUARIO ---
+            TextInput:
+                id: user_input          # <--- ESTO ES LO QUE FALLABA (Revisa los espacios)
+                hint_text: "Nombre de usuario"
+                multiline: False
+                size_hint_y: None
+                height: dp(45)
+                write_tab: False
+
+            # --- INPUT CONTRASEÑA ---
+            TextInput:
+                id: pass_input          # <--- ESTO ES LO QUE FALLABA
+                hint_text: "Contraseña"
+                password: True
+                multiline: False
+                size_hint_y: None
+                height: dp(45)
+                write_tab: False
+
+            # BOTÓN INGRESAR
+            Button:
+                text: "Ingresar"
+                bold: True
+                background_normal: ''
+                background_color: rgba("#698b9e")
+                size_hint_y: None
+                height: dp(50)
+                on_release: root.login_user()
+
+        Widget: # Espacio vacío
+
+        Button:
+            text: "Volver"
+            size_hint_y: None
+            height: dp(40)
+            background_normal: ''
+            background_color: 0,0,0,0
+            color: rgba("#333333")
+            on_release: root.go_back()

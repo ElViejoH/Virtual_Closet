@@ -1,0 +1,140 @@
+#:import rgba kivy.utils.get_color_from_hex
+#:import Camera kivy.uix.camera.Camera
+
+<CameraScreen>:
+    name: 'camera_screen'
+    
+    # Fondo General (#B39C79)
+    canvas.before:
+        Color:
+            rgba: rgba("#B39C79")
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+
+        # ------------------------------------------------
+        # 1. HEADER / CABECERA (15% del alto)
+        # ------------------------------------------------
+        BoxLayout:
+            size_hint_y: 0.15
+            padding: "15dp"
+            spacing: "10dp"
+            
+            Label:
+                text: "Nueva Foto"
+                font_size: "28sp"
+                bold: True
+                color: rgba("#333333")
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+
+        # ------------------------------------------------
+        # 2. CONTENIDO PRINCIPAL: CÁMARA (75% del alto)
+        # ------------------------------------------------
+        FloatLayout:
+            size_hint_y: 0.75
+            
+            # Fondo negro detrás de la cámara por si el ratio no cuadra
+            canvas.before:
+                Color:
+                    rgba: 0, 0, 0, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            # Widget de Cámara
+            Camera:
+                id: kivy_camera
+                play: False
+                resolution: (640, 480)
+                allow_stretch: True
+                keep_ratio: True # Mantiene proporción para no deformar la imagen
+                size_hint: 1, 1
+                pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+            # Botón de Captura (Flotando sobre la cámara)
+            Button:
+                text: ""
+                size_hint: None, None
+                size: "70dp", "70dp"
+                pos_hint: {'center_x': 0.5, 'y': 0.05} # Abajo al centro
+                background_color: 0, 0, 0, 0
+                on_release: root.capture()
+                
+                canvas:
+                    # Borde Blanco
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    Ellipse:
+                        pos: self.pos
+                        size: self.size
+                    # Centro Rojo/Rosa (#e08a8a)
+                    Color:
+                        rgba: rgba("#e08a8a")
+                    Ellipse:
+                        pos: self.x + 5, self.y + 5
+                        size: self.width - 10, self.height - 10
+
+        # ------------------------------------------------
+        # 3. BARRA DE NAVEGACIÓN INFERIOR (10% del alto)
+        # ------------------------------------------------
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: 0.10
+            padding: 0
+            spacing: 0
+            canvas.before:
+                Color:
+                    rgba: rgba("#C49B49")
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            # Botón HOME
+            Button:
+                background_normal: ''
+                background_color: 0,0,0,0
+                on_release: root.go_to_home()
+                Image:
+                    source: "assets/ui_icons/home.png"
+                    center_x: self.parent.center_x
+                    center_y: self.parent.center_y
+                    size: "30dp", "30dp"
+
+            # Botón COLLECTION
+            Button:
+                background_normal: ''
+                background_color: 0,0,0,0
+                on_release: root.go_to_collection()
+                Image:
+                    source: "assets/ui_icons/collection.png"
+                    center_x: self.parent.center_x
+                    center_y: self.parent.center_y
+                    size: "30dp", "30dp"
+
+            # Botón CAMERA (ACTIVO)
+            Button:
+                background_normal: ''
+                background_color: rgba("#4a6775") # Color Activo
+                # on_release no hace nada o pass en python para evitar reinicio
+                on_release: root.go_to_camera()
+                Image:
+                    source: "assets/ui_icons/camera.png"
+                    center_x: self.parent.center_x
+                    center_y: self.parent.center_y
+                    size: "30dp", "30dp"
+
+            # Botón ACCOUNT
+            Button:
+                background_normal: ''
+                background_color: 0,0,0,0
+                on_release: root.go_to_account()
+                Image:
+                    source: "assets/ui_icons/account.png"
+                    center_x: self.parent.center_x
+                    center_y: self.parent.center_y
+                    size: "30dp", "30dp"

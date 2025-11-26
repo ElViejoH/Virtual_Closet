@@ -1,0 +1,93 @@
+<TaggingScreen>:
+    name: 'tagging_screen'
+    
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 15
+        
+        # --- Cabecera ---
+        Label:
+            text: "Confirmar Detalles"
+            font_size: '20sp'
+            size_hint_y: None
+            height: dp(40)
+            bold: True
+
+        # --- Vista previa de la imagen ---
+        Image:
+            id: preview_image
+            source: ''  # Se llena dinámicamente
+            allow_stretch: True
+            keep_ratio: True
+            size_hint_y: 0.4  # Ocupa el 40% de la pantalla
+            canvas.before:
+                Color:
+                    rgba: 0.2, 0.2, 0.2, 1  # Fondo gris oscuro para resaltar foto
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+        # --- Formulario de Edición (Grid) ---
+        GridLayout:
+            cols: 2
+            spacing: 10
+            size_hint_y: None
+            height: dp(150) # Altura fija para el formulario
+
+            # Campo 1: Tipo de Prenda
+            Label:
+                text: "Prenda:"
+                text_size: self.size
+                halign: 'right'
+                valign: 'middle'
+            TextInput:
+                id: input_tipo
+                multiline: False
+                hint_text: "Ej. Camiseta, Pantalón..."
+                write_tab: False
+
+            # Campo 2: Material
+            Label:
+                text: "Material:"
+                text_size: self.size
+                halign: 'right'
+                valign: 'middle'
+            TextInput:
+                id: input_material
+                multiline: False
+                hint_text: "Ej. Algodón, Seda..."
+                write_tab: False
+
+            # Campo 3: Color
+            Label:
+                text: "Color:"
+                text_size: self.size
+                halign: 'right'
+                valign: 'middle'
+            TextInput:
+                id: input_color
+                multiline: False
+                hint_text: "Ej. Rojo, Negro..."
+                write_tab: False
+
+        # --- Espacio flexible para empujar botones abajo ---
+        Widget: 
+
+        # --- Botones de Acción ---
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: dp(50)
+            spacing: 20
+
+            Button:
+                text: "Cancelar / Reintentar"
+                background_color: 0.8, 0.2, 0.2, 1
+                on_release: root.cancel()
+
+            Button:
+                text: "Guardar en Closet"
+                background_color: 0.2, 0.8, 0.2, 1
+                bold: True
+                on_release: root.save_item()

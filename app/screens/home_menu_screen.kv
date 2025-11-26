@@ -1,0 +1,158 @@
+#:import rgba kivy.utils.get_color_from_hex
+
+<HomeMenuScreen>:
+    name: 'home'
+    
+    # Color de fondo consistente: #B39C79
+    canvas.before:
+        Color:
+            rgba: rgba("#B39C79")
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+
+        # ------------------------------------------------
+        # 1. HEADER / BARRA SUPERIOR (15% del alto)
+        # ------------------------------------------------
+        BoxLayout:
+            size_hint_y: 0.15
+            padding: "15dp"
+            spacing: "10dp"
+            
+            # LOGO a la izquierda
+            Image:
+                source: "assets/logo.png"  # Tu logo aquí
+                size_hint_x: None
+                width: "120dp"             # Ancho fijo para el logo
+                allow_stretch: True
+                keep_ratio: True
+                pos_hint: {'center_y': 0.5, 'left': 1}
+
+            # Espaciador para empujar el logo a la izquierda y dejar la derecha vacía
+            Widget: 
+                # Esto ocupa todo el espacio restante
+
+        # ------------------------------------------------
+        # 2. CONTENIDO PRINCIPAL (Call to Action) (75%)
+        # ------------------------------------------------
+        AnchorLayout:
+            size_hint_y: 0.75
+            anchor_x: 'center'
+            anchor_y: 'center'
+            padding: "30dp"
+
+            # Tarjeta Central
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint: None, None
+                size: "280dp", "350dp" # Tamaño fijo para la tarjeta central
+                padding: "20dp"
+                spacing: "20dp"
+                canvas.before:
+                    Color:
+                        rgba: rgba("#F7F2E8") # Fondo claro (crema)
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [20,] # Bordes redondeados
+
+                # Imagen ilustrativa o ícono grande
+                Image:
+                    source: "assets/ui_icons/camera.png" # Usamos el ícono de cámara como ilustración
+                    size_hint_y: 0.5
+                    allow_stretch: True
+                    keep_ratio: True
+                    color: rgba("#C49B49") # Teñido con el color de la marca
+
+                Label:
+                    text: "Organiza tu estilo"
+                    font_size: "22sp"
+                    bold: True
+                    color: rgba("#333333")
+                    size_hint_y: None
+                    height: self.texture_size[1]
+                    halign: 'center'
+
+                Label:
+                    text: "Toma fotos de tu ropa y deja que la IA organice tu armario por ti."
+                    font_size: "16sp"
+                    color: rgba("#666666")
+                    text_size: self.width, None
+                    size_hint_y: None
+                    height: self.texture_size[1]
+                    halign: 'center'
+
+                # BOTÓN GRANDE DE ACCIÓN
+                Button:
+                    text: "Empieza tu Closet Virtual"
+                    font_size: "16sp"
+                    bold: True
+                    background_normal: ''
+                    background_color: rgba("#698b9e") # Azul grisáceo elegante
+                    color: 1, 1, 1, 1
+                    size_hint_y: None
+                    height: "50dp"
+                    on_release: root.go_to_camera() # Redirige a la cámara
+
+        # ------------------------------------------------
+        # 3. BARRA DE NAVEGACIÓN INFERIOR (10%)
+        # ------------------------------------------------
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: 0.10
+            padding: 0
+            spacing: 0
+            canvas.before:
+                Color:
+                    rgba: rgba("#C49B49")
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            # Botón HOME (ACTIVO)
+            Button:
+                background_normal: ''
+                # Color diferente (#4a6775) para indicar que estamos aquí
+                background_color: rgba("#4a6775") 
+                on_release: root.go_to_home() # No hace nada gracias a la lógica py
+                Image:
+                    source: "assets/ui_icons/home.png"
+                    center_x: self.parent.center_x
+                    center_y: self.parent.center_y
+                    size: "30dp", "30dp"
+
+            # Botón COLLECTION
+            Button:
+                background_normal: ''
+                background_color: 0,0,0,0
+                on_release: root.go_to_collection()
+                Image:
+                    source: "assets/ui_icons/collection.png"
+                    center_x: self.parent.center_x
+                    center_y: self.parent.center_y
+                    size: "30dp", "30dp"
+
+            # Botón CAMERA
+            Button:
+                background_normal: ''
+                background_color: 0,0,0,0
+                on_release: root.go_to_camera()
+                Image:
+                    source: "assets/ui_icons/camera.png"
+                    center_x: self.parent.center_x
+                    center_y: self.parent.center_y
+                    size: "30dp", "30dp"
+
+            # Botón ACCOUNT
+            Button:
+                background_normal: ''
+                background_color: 0,0,0,0
+                on_release: root.go_to_account()
+                Image:
+                    source: "assets/ui_icons/account.png"
+                    center_x: self.parent.center_x
+                    center_y: self.parent.center_y
+                    size: "30dp", "30dp"

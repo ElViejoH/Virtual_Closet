@@ -1,0 +1,172 @@
+#:import rgba kivy.utils.get_color_from_hex
+
+<AccountScreen>:
+    name: 'account_screen'
+
+    # Color de fondo general
+    canvas.before:
+        Color:
+            rgba: rgba("#B39C79") # Tu color beige/dorado
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+
+        # 1. HEADER / BARRA SUPERIOR
+        BoxLayout:
+            size_hint_y: 0.10
+            padding: "15dp"
+            
+            Label:
+                text: "Mi Cuenta"
+                font_size: "24sp"
+                bold: True
+                color: rgba("#333333")
+                halign: "center"
+                valign: "middle"
+                text_size: self.size
+
+        # 2. CONTENIDO PRINCIPAL (Scrollable)
+        ScrollView:
+            size_hint_y: 0.80 # Ocupa el 80% de la pantalla
+            
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                padding: "20dp"
+                spacing: "20dp"
+
+                # --- TARJETA DE PERFIL (Aquí cargamos los datos) ---
+                BoxLayout:
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: "220dp"
+                    padding: "15dp"
+                    spacing: "10dp"
+                    canvas.before:
+                        Color:
+                            rgba: rgba("#F7F2E8") # Fondo claro para la tarjeta
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [15,]
+
+                    # Avatar
+                    Image:
+                        source: "assets/ui_icons/user_placeholder.png" 
+                        # Nota: Asegúrate de tener esta imagen o borrar esta línea si no la tienes
+                        size_hint: None, None
+                        size: "80dp", "80dp"
+                        pos_hint: {'center_x': 0.5}
+
+                    # --- DATOS DEL USUARIO (Vinculados a la DB) ---
+                    Label:
+                        id: lbl_username    # <--- ID CRUCIAL PARA PYTHON
+                        text: "Cargando..." 
+                        font_size: "22sp"
+                        bold: True
+                        color: rgba("#333333")
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        halign: 'center'
+
+                    Label:
+                        id: lbl_email       # <--- ID CRUCIAL PARA PYTHON
+                        text: "..." 
+                        font_size: "16sp"
+                        color: rgba("#666666")
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        halign: 'center'
+
+                # --- BOTONES DE ACCIÓN ---
+                BoxLayout:
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: "180dp" # Altura para los botones
+                    spacing: "10dp"
+
+                    Button:
+                        text: "Editar Perfil"
+                        size_hint_y: None
+                        height: "50dp"
+                        background_normal: ''
+                        background_color: rgba("#698b9e")
+                        on_release: root.edit_profile()
+
+                    Button:
+                        text: "Configuración"
+                        size_hint_y: None
+                        height: "50dp"
+                        background_normal: ''
+                        background_color: rgba("#698b9e")
+                        on_release: print("Ir a Configuración")
+
+                    Button:
+                        text: "Cerrar Sesión"
+                        size_hint_y: None
+                        height: "50dp"
+                        background_normal: ''
+                        background_color: rgba("#e08a8a") # Rojo suave
+                        bold: True
+                        on_release: root.logout()
+
+        # 3. BARRA DE NAVEGACIÓN INFERIOR
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: 0.10
+            padding: 0
+            spacing: 0
+            canvas.before:
+                Color:
+                    rgba: rgba("#C49B49") # Color de la barra
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            # Botón HOME
+            Button:
+                background_normal: ''
+                background_color: 0,0,0,0 # Transparente para usar imagen propia
+                on_release: root.go_to_home()
+                Image:
+                    source: "assets/ui_icons/home.png"
+                    center_x: self.parent.center_x
+                    center_y: self.parent.center_y
+                    size: "30dp", "30dp"
+
+            # Botón COLLECTION
+            Button:
+                background_normal: ''
+                background_color: 0,0,0,0
+                on_release: root.go_to_collection()
+                Image:
+                    source: "assets/ui_icons/collection.png"
+                    center_x: self.parent.center_x
+                    center_y: self.parent.center_y
+                    size: "30dp", "30dp"
+
+            # Botón CAMERA
+            Button:
+                background_normal: ''
+                background_color: 0,0,0,0
+                on_release: root.go_to_camera()
+                Image:
+                    source: "assets/ui_icons/camera.png"
+                    center_x: self.parent.center_x
+                    center_y: self.parent.center_y
+                    size: "30dp", "30dp"
+
+            # Botón ACCOUNT (Resaltado visualmente con un cuadro oscuro)
+            Button:
+                background_normal: ''
+                background_color: rgba("#4a6775") # Color diferente para indicar activo
+                on_release: root.go_to_account()
+                Image:
+                    source: "assets/ui_icons/account.png"
+                    center_x: self.parent.center_x
+                    center_y: self.parent.center_y
+                    size: "30dp", "30dp"

@@ -1,0 +1,141 @@
+#:import rgba kivy.utils.get_color_from_hex
+
+# --- DISEÑO DE CADA PRENDA (TARJETA) ---
+<ClosetItem>:
+    orientation: 'vertical'
+    size_hint_y: None
+    height: "260dp"  # Altura suficiente para foto + texto
+    padding: "10dp"
+    spacing: "5dp"
+    
+    # Fondo de la tarjeta (Crema claro)
+    canvas.before:
+        Color:
+            rgba: rgba("#F7F2E8")
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [15,] # Bordes redondeados
+
+    # 1. FOTO DE LA PRENDA (Arriba)
+    Image:
+        source: root.image_source  # <--- Se conecta con Python
+        allow_stretch: True
+        keep_ratio: True
+        size_hint_y: 0.70          # Ocupa el 70% de la tarjeta
+        nocache: True              # Evita que se quede pegada una imagen vieja
+
+    # 2. TÍTULO (Ej: Camiseta)
+    Label:
+        text: root.text_tipo       # <--- Se conecta con Python
+        font_size: "18sp"
+        bold: True
+        color: rgba("#333333")
+        size_hint_y: 0.15
+        text_size: self.size
+        halign: 'center'
+        valign: 'middle'
+
+    # 3. DESCRIPCIÓN (Ej: Negro - Algodón)
+    Label:
+        text: root.text_info       # <--- Se conecta con Python
+        font_size: "14sp"
+        color: rgba("#666666")     # Color gris suave
+        size_hint_y: 0.15
+        text_size: self.size
+        halign: 'center'
+        valign: 'top'              # Alineado arriba para estar cerca del título
+
+# --- PANTALLA PRINCIPAL ---
+<CollectionScreen>:
+    name: 'collection_screen'
+    
+    # Fondo General (#B39C79)
+    canvas.before:
+        Color:
+            rgba: rgba("#B39C79")
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+
+        # HEADER (Igual al Home)
+        BoxLayout:
+            size_hint_y: 0.15
+            padding: "15dp"
+            Label:
+                text: "Mi Colección"
+                font_size: "28sp"
+                bold: True
+                color: rgba("#333333")
+                halign: "left"
+                text_size: self.size
+                valign: 'middle'
+
+        # LISTA DE PRENDAS (RecycleView)
+        RecycleView:
+            id: rv
+            viewclass: 'ClosetItem'
+            size_hint_y: 0.75
+            
+            RecycleGridLayout:
+                default_size: None, dp(260)
+                default_size_hint: 1, None
+                size_hint_y: None
+                height: self.minimum_height
+                cols: 2  # Dos columnas
+                spacing: "15dp"
+                padding: "20dp", 0, "20dp", "20dp"
+
+        # BARRA INFERIOR (Igual al Home)
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: 0.10
+            canvas.before:
+                Color:
+                    rgba: rgba("#C49B49")
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Button:
+                background_normal: ''
+                background_color: 0,0,0,0
+                on_release: root.go_to_home()
+                Image:
+                    source: "assets/ui_icons/home.png"
+                    center_x: self.parent.center_x
+                    center_y: self.parent.center_y
+                    size: "30dp", "30dp"
+
+            Button:
+                background_normal: ''
+                background_color: rgba("#4a6775") # Activo
+                on_release: root.go_to_collection()
+                Image:
+                    source: "assets/ui_icons/collection.png"
+                    center_x: self.parent.center_x
+                    center_y: self.parent.center_y
+                    size: "30dp", "30dp"
+
+            Button:
+                background_normal: ''
+                background_color: 0,0,0,0
+                on_release: root.go_to_camera()
+                Image:
+                    source: "assets/ui_icons/camera.png"
+                    center_x: self.parent.center_x
+                    center_y: self.parent.center_y
+                    size: "30dp", "30dp"
+
+            Button:
+                background_normal: ''
+                background_color: 0,0,0,0
+                on_release: root.go_to_account()
+                Image:
+                    source: "assets/ui_icons/account.png"
+                    center_x: self.parent.center_x
+                    center_y: self.parent.center_y
+                    size: "30dp", "30dp"

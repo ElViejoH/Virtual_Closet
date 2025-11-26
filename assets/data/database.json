@@ -1,0 +1,50 @@
+[
+    {
+        "id": "item_1764046343",
+        "image_path": "assets/data/clothes\\item_20251124_235217.png",
+        "tipo": "Camiseta",
+        "material": "Algod\u00f3n",
+        "color": "Negro",
+        "fecha": "2025-11-24"
+    },
+    {
+        "id": "item_1764046456",
+        "image_path": "assets/data/clothes\\item_20251124_235406.png",
+        "tipo": "Camiseta",
+        "material": "Algod\u00f3n",
+        "color": "Azul",
+        "fecha": "2025-11-24"
+    },
+    {
+        "id": "item_1764047854",
+        "image_path": "assets/data/clothes\\item_20251125_001729.png",
+        "tipo": "Camiseta",
+        "material": "Algod\u00f3n",
+        "color": "Negro",
+        "fecha": "2025-11-25"
+    },
+    {
+        "id": "item_1764049437",
+        "image_path": "assets/data/clothes\\item_20251125_004351.png",
+        "tipo": "Camiseta",
+        "material": "Algod\u00f3n",
+        "color": "Negro",
+        "fecha": "2025-11-25"
+    },
+    {
+        "id": "item_1764049570",
+        "image_path": "assets/data/clothes\\item_20251125_004606.png",
+        "tipo": "Camiseta",
+        "material": "Algod\u00f3n",
+        "color": "Negro",
+        "fecha": "2025-11-25"
+    },
+    {
+        "id": "item_1764050912",
+        "image_path": "assets/data/clothes\\item_20251125_010814.png",
+        "tipo": "Saco",
+        "material": "Cuero",
+        "color": "Negro",
+        "fecha": "2025-11-25"
+    }
+]

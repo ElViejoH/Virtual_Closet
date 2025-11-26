@@ -1,0 +1,169 @@
+#:import rgba kivy.utils.get_color_from_hex
+
+
+# --- Estilos reutilizables para los botones de la landing ---
+<LandingButton@Button>:
+    # Estilo general para los botones principales (Login y Sign Up)
+    size_hint: 1, None  # 80% del ancho
+    height: "56dp"
+    font_size: "18sp"
+    bold: True
+    color: 1, 1, 1, 1
+    canvas.before:
+        # Añade un rectángulo redondeado como fondo del botón
+        Color:
+            rgba: self.background_color if not self.state == 'down' else [x * 0.8 for x in self.background_color]
+        RoundedRectangle:
+            size: self.size
+            pos: self.pos
+            radius: [(28, 28)] # Esquinas muy redondeadas
+
+
+<SocialButton@Button>:
+    # Estilo para los botones de redes sociales (círculos)
+    size_hint: None, None
+    size: "48dp", "48dp"
+    background_normal: ''
+    background_color: 1, 1, 1, 0  # Transparente por defecto
+    text: ''
+    canvas.before:
+        # Círculo como fondo del icono (ejemplo en rojo, luego se usa la imagen/icono)
+        Color:
+            # Color temporal (se recomienda usar iconos de imagen/fuente)
+            rgba: rgba("#e08a8a") if self.state == 'normal' else rgba("#c06a6a")
+        Ellipse:
+            size: self.size
+            pos: self.pos
+
+# --- Definición de la pantalla LoginScreen ---
+<LoginScreen>:
+    # Fondo blanco (o color crema claro como en la imagen)
+    canvas.before:
+        Color:
+            rgba: (179/255, 156/255, 121/255, 1) # Fondo crema/blanco muy claro
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: "50dp"
+        spacing: "20dp"
+
+        # 1. ÁREA DEL LOGO (Arriba)
+        BoxLayout:
+            size_hint_y: 0.5  # La mitad superior para el logo y mensaje
+            orientation: "vertical"
+            padding: "10dp"
+            spacing: "5dp"
+            pos_hint: {"top": 1}
+
+            # Imagen del Logo
+            Image:
+                source: "assets/logo.png" # Usando el logo existente
+                size_hint: None, None
+                size: self.parent.width*0.8 , self.parent.height*0.8 
+                pos_hint: {"center_x": 0.5, "center_y": 0.4}
+                allow_stretch: True
+                keep_ratio: True
+
+            # Lema
+            Label:
+                text: "Your Style, Virtually Unlocked"
+                font_size: "14sp"
+                color: rgba("#666666")
+                size_hint_y: None
+                height: self.texture_size[1]
+                pos_hint: {"center_x": 0.5, "center_y": 0.4}
+
+
+        # 2. SECCIÓN DE BIENVENIDA Y BOTONES (Centro)
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: 0.5  # La parte central para botones
+            spacing: "15dp"
+            padding: "20dp", "0dp", "20dp", "0dp"
+            pos_hint: {"center_y": 0.5}
+
+            Label:
+                text: "WELCOME"
+                font_size: "24sp"
+                bold: True
+                color: rgba("#333333")
+                size_hint_y: None
+                height: self.texture_size[1]
+
+            # Botón LOG IN (Azul/Gris)
+            LandingButton:
+                text: "LOG IN"
+                background_color: rgba("#698b9e")  # Azul/Gris
+                on_release: root.go_to_login_form()
+
+            # Botón SIGN UP (Rosa/Rojo)
+            LandingButton:
+                text: "SIGN UP"
+                background_color: rgba("#e08a8a")  # Rosa/Rojo
+                on_release: root.go_to_signup_form()
+
+            # Texto Separador
+            Label:
+                text: "Or continue with social media"
+                font_size: "13sp"
+                color: rgba("#666666")
+                size_hint_y: None
+                height: self.texture_size[1]
+                padding: 0, "10dp"
+
+
+        # 3. ICONOS DE REDES SOCIALES (Abajo)
+        FloatLayout:
+            size_hint_y: 0.1
+            id: social_icons_layout
+
+            # Contenedor Horizontal para centrar los iconos
+            BoxLayout:
+                size_hint: None, None
+                width: self.minimum_width
+                height: "50dp"
+                spacing: "15dp"
+                pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+                # Icono de Facebook (f)
+                SocialButton:
+                    on_release: root.social_login("Facebook")
+                    Image:
+                        source: "assets/facebook.png" # Reemplazar con la ruta real del icono
+                        size: self.parent.size
+                        pos: self.parent.pos
+                        center_x: self.parent.center_x
+                        center_y: self.parent.center_y
+
+                # Icono de Twitter (pájaro)
+                SocialButton:
+                    on_release: root.social_login("Twitter")
+                    Image:
+                        source: "assets/twitter.png" # Reemplazar con la ruta real del icono
+                        size: self.parent.size
+                        pos: self.parent.pos
+                        center_x: self.parent.center_x
+                        center_y: self.parent.center_y
+
+                # Icono de Google/Gmail (G)
+                SocialButton:
+                    on_release: root.social_login("Google")
+                    Image:
+                        source: "assets/google.png" # Reemplazar con la ruta real del icono
+                        size: self.parent.size
+                        pos: self.parent.pos
+                        center_x: self.parent.center_x
+                        center_y: self.parent.center_y
+
+                # Icono de Instagram (cámara)
+                SocialButton:
+                    on_release: root.social_login("Instagram")
+                    Image:
+                        source: "assets/instagram.png" # Reemplazar con la ruta real del icono
+                        size: self.parent.size
+                        pos: self.parent.pos
+                        center_x: self.parent.center_x
+                        center_y: self.parent.center_y
